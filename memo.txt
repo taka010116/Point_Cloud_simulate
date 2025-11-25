@@ -1,0 +1,26 @@
+フォルダ/MiDaS/
+MiDasを動かして画像から、深度画像を形成--
+python3 run.py --model_type dpt_beit_large_512 --input_path input --output_path output
+→画像を/depthに入れる。
+ファイルdepthに入る
+python3 fix.py
+を、該当する画像に関して実行
+
+フォルダ/(上)
+Depth--
+rgb.txt、depth.txtに、
+それぞれ10.0 rgb/10.png
+のように、改行して記載する。(重複しないようにする。)
+python3 associate.py rgb.txt depth.txt
+python3 generate_pointcloud.py rgb/0.1.png depth/0.1.png sample1.ply
+python3 show
+
+
+使えそうなやつ
+NeRF
+
+PCN
+GRNet 
+DeepSDK
+
+MeshCNN
